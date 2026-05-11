@@ -154,9 +154,13 @@ function navigate(page) {
   currentPage = page;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById(`page-${page}`).classList.add('active');
   const navEl = document.querySelector(`.nav-item[data-page="${page}"]`);
   if (navEl) navEl.classList.add('active');
+  const mobileEl = document.querySelector(`.mobile-nav-item[data-page="${page}"]`);
+  if (mobileEl) mobileEl.classList.add('active');
+  window.scrollTo(0, 0);
   renderPage(page);
 }
 
@@ -724,7 +728,7 @@ function resetForm() {
 
 /* ============ INIT ============ */
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.nav-item').forEach(item => {
+  document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(item => {
     item.addEventListener('click', e => { e.preventDefault(); navigate(item.dataset.page); });
   });
 
